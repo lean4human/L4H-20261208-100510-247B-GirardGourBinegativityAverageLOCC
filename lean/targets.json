@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-100510-247B-GirardGourBinegativityAverageLOCC",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a two-qubit density matrix $\\sigma$, let $\\Gamma$ denote partial transpose on Bob's qubit. For Hermitian $X$, let $X_-$ be the positive semidefinite negative part, with $X=X_+-X_-$. The binegativity in Eq. (1) is\n$$\nN_2(\\sigma)=\\operatorname{Tr}\\big[(\\sigma^\\Gamma)_-\\big]\n+2\\operatorname{Tr}\\big[\\big(((\\sigma^\\Gamma)_-)^\\Gamma\\big)_-\\big].\n$$\n\nApply a finite-round protocol of local operations and classical communication (LOCC) to $\\sigma$. Let $k$ range over its finite set of reported classical outcomes. Sum the unnormalized terminal states that have label $k$ to obtain $\\tau_k$, and put $p_k=\\operatorname{Tr}(\\tau_k)$. When $p_k>0$, the conditional two-qubit state is $\\sigma_k=\\tau_k/p_k$. Does every such protocol and input satisfy\n$$\n\\sum_{k:\\,p_k>0} p_k N_2(\\sigma_k)\\le N_2(\\sigma)?\n$$",
+          "title": "Is two-qubit binegativity a full entanglement monotone under finite-round LOCC?",
+          "value": "This asks whether the computable two-qubit quantity in Eq. (1) meets the average monotonicity requirement for entanglement measures when classical outcomes are available."
+        },
+        "zh": {
+          "statement": "对双量子比特密度矩阵 $\\sigma$，记 $\\Gamma$ 为对 Bob 的量子比特取部分转置。对厄米矩阵 $X$，记 $X_-$ 为半正定的负部，使得 $X=X_+-X_-$。式 (1) 定义的双负性为\n$$\nN_2(\\sigma)=\\operatorname{Tr}\\big[(\\sigma^\\Gamma)_-\\big]\n+2\\operatorname{Tr}\\big[\\big(((\\sigma^\\Gamma)_-)^\\Gamma\\big)_-\\big].\n$$\n\n对 $\\sigma$ 施加有限轮局域操作与经典通信（LOCC）协议。令 $k$ 遍历协议公布的有限个经典结果。将所有带标签 $k$ 的未归一化终态相加得到 $\\tau_k$，并令 $p_k=\\operatorname{Tr}(\\tau_k)$。当 $p_k>0$ 时，条件双量子比特态为 $\\sigma_k=\\tau_k/p_k$。任意这样的协议与输入是否都满足\n$$\n\\sum_{k:\\,p_k>0} p_k N_2(\\sigma_k)\\le N_2(\\sigma)?\n$$",
+          "title": "双量子比特的双负性在有限轮 LOCC 下是否为完全纠缠单调量？",
+          "value": "此题检验式 (1) 给出的双量子比特可计算量在保留经典结果时是否满足纠缠度量的平均单调性要求。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mark W. Girard",
+          "Gilad Gour"
+        ],
+        "locator": "Conclusion, p. 4, paragraph #p17.1, “whether it is a full entanglement monotone (i.e., if it is non-increasing on average for LOCC)”.",
+        "path": "README.md",
+        "prior_credit": "Girard and Gour pose the average LOCC question in the conclusion of arXiv:1701.02724v3. Plenio’s earlier average monotonicity result concerns logarithmic negativity. TrureTuring’s TwoQubitBinegativityMonotonicityRefutation.result at 319003fd4fb142c40fd66dcc33ac1295944461b1 refutes deterministic finite one-way LOCC monotonicity. Its counterexample gives a single reported outcome of probability one and refutes the average inequality.",
+        "revision": "cfa28d099d062a57b60ad2848dc5dfa7d786c2ca",
+        "sha256": "0f7ea217913d3c9e55eb64fe67f5d6037a76c62c837d5531ad4fbb172bf75b3f"
+      },
+      "state": "preparing",
+      "target_digest": "6dde12bcafd21cc9bb93e20d86d2224efda373db7551f1a3d3f69d0e295a49e0"
+    }
+  }
 }
