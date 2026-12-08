@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Pure and mixed states of every possible rank are included.",
+      "clause": "density",
+      "conclusion": "The universal inequality ranges over the full two-qubit input state space.",
+      "definitions": "A complex matrix over Fin 2 × Fin 2 uses the product computational basis.",
+      "dependencies": "Mathlib Matrix.PosSemidef and Matrix.trace.",
+      "hypotheses": "Positive semidefiniteness and complex trace one.",
+      "nonvacuity": "The one-dimensional projector onto the first product basis vector is a density matrix.",
+      "quantifiers": "Every two-qubit input density matrix.",
+      "scope_and_credit": "Two-qubit states are the domain of Girard and Gour’s Eq. (1) and the recorded finite-round question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A PPT two-qubit state gives zero for both negative-part traces.",
+      "clause": "binegativity",
+      "conclusion": "The expression equals the quantity in Eq. (1).",
+      "definitions": "The Bob-index swap is partial transpose on the second tensor factor. Mathlib negative parts are positive semidefinite. The two real traces are weighted by one and two.",
+      "dependencies": "Mathlib matrix order and continuous functional calculus.",
+      "hypotheses": "Each indicated partial transpose is Hermitian on the states being evaluated.",
+      "nonvacuity": "An entangled Bell-state density matrix has a nonzero first negative part.",
+      "quantifiers": "The same formula applies to the input and every positive-weight conditional output.",
+      "scope_and_credit": "Mark W. Girard and Gilad Gour, p. 1 Eq. (1), https://arxiv.org/html/1701.02724v3#S0.E1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A leaf can be terminal immediately. Several Kraus terms for a single operation can be refined into branches with identical continuation rules.",
+      "clause": "local_protocol",
+      "conclusion": "The protocol includes finite adaptive local operations and classical communication with two-qubit terminal outputs.",
+      "definitions": "Alice conjugates by A_i tensor identity and Bob by identity tensor B_i. The inductive constructors give a finite tree and a separate continuation for each outcome.",
+      "dependencies": "Mathlib Kronecker products, adjoints and matrix multiplication.",
+      "hypotheses": "Each node’s local Kraus adjoint-products sum to the identity. Rectangular Kraus operators allow finite changes in the actor’s dimension.",
+      "nonvacuity": "A finite Alice-to-Bob protocol with complete local families is included.",
+      "quantifiers": "Every derivation of GirardGourFiniteLOCC for the given input and output family.",
+      "scope_and_credit": "Finite-round specialization of the LOCC clause in Girard and Gour’s conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unused labels yield zero outputs. A common label yields the unconditional output.",
+      "clause": "outcome_aggregation",
+      "conclusion": "Each τ_k is the unnormalized output conditioned on the reported label k.",
+      "definitions": "A leaf contributes its unnormalized output to its label and zero to other labels. Alice and Bob constructors add outputs having the same label.",
+      "dependencies": "Finite sums in both internal-node constructors and the leaf conditional.",
+      "hypotheses": "The terminal states are two-qubit matrices, and branch maps preserve positivity.",
+      "nonvacuity": "Fin 1 gives a valid singleton outcome space.",
+      "quantifiers": "Each terminal branch has one reported label in Fin n for a common finite n.",
+      "scope_and_credit": "The average in the source is computed for the resulting LOCC instrument, whose outcome set is part of the protocol.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero trace, positivity gives τ = 0. The definition assigns zero directly.",
+      "clause": "weights",
+      "conclusion": "The weights are probabilities and the sum only needs normalized conditional states for positive probabilities.",
+      "definitions": "p is the real trace of τ. A positive trace gives the density state τ/p and probability p.",
+      "dependencies": "Mathlib trace, positivity and scalar multiplication. The disproof proves total trace conservation by induction on the tree.",
+      "hypotheses": "Kraus conjugation and sums preserve positivity. Local completeness preserves total trace, which is one at the root.",
+      "nonvacuity": "For a single outcome the weight is one.",
+      "quantifiers": "Every reported outcome contributes the term selected by its trace.",
+      "scope_and_credit": "This is the standard probability weighting in the average LOCC question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted. A one-label protocol evaluates the scalar on its unconditional output with weight one.",
+      "clause": "average_inequality",
+      "conclusion": "The frozen positive proposition asks for non-increase on average. A strict increase in one included protocol disproves it.",
+      "definitions": "The finite sum of weighted conditional binegativities is the expected output binegativity.",
+      "dependencies": "Independent Lean compilation uses the fixed one-way counterexample at https://github.com/the-omega-institute/trureturing/blob/319003fd4fb142c40fd66dcc33ac1295944461b1/D5/S3/Quantum/Entanglement/TwoQubitBinegativityMonotonicityRefutation.lean#L63.",
+      "hypotheses": "The output family comes from the finite local tree and its reported labels.",
+      "nonvacuity": "The upstream strict-increase witness is realized by a complete two-level tree with one reported label.",
+      "quantifiers": "All density inputs, finite label counts, and output families backed by a complete finite local tree.",
+      "scope_and_credit": "Girard and Gour’s conclusion poses the average question at https://arxiv.org/html/1701.02724v3#p17.1. The deterministic conjecture occurs in the introduction at https://arxiv.org/html/1701.02724v3#p4.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6fc3449d32c7f69282e1fc197ac0d1c7de23d6732c8f3f00d1a692aabe6660ec",
+  "repository": "lean4human/L4H-20261208-100510-247B-GirardGourBinegativityAverageLOCC",
+  "reviewer_operation": "site-review-mWDhIL6MU8bzTlTeCHcPk0tn1ffjLHIQrNamDgfavgU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the complete fixed arXiv v3 paper, including Eq. (1), the two deterministic channel clauses in the introduction, the conclusion at https://arxiv.org/html/1701.02724v3#p17.1, and the appendices. Girard and Gour ask the average LOCC question in the conclusion. The original arXiv version history records v3 on 10 February 2017. The bilingual publication, frozen manuscript and formal target agree on the two-qubit state domain, scalar definition, complete finite local operations, aggregation by reported label, probability weights and inequality direction. The source leaves the average question open in that version. The frozen title explicitly limits the positive assertion to finite rounds. An actual finite single-label counterexample refutes both the frozen proposition and the source’s universal average inequality. The separately catalogued deterministic one-way LOCC conjecture quantifies over unconditional channels, and the PPT and fixed-state bounds are distinct questions.",
+  "source_digest": "0f7ea217913d3c9e55eb64fe67f5d6037a76c62c837d5531ad4fbb172bf75b3f",
+  "target_id": "proposition"
+}

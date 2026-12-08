@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a two-qubit density matrix $\\sigma$",
+      "id": "density",
+      "lean_fragment": "∀ (σ : GirardGourTwoQubitMatrix), (σ.PosSemidef ∧ σ.trace = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N_2(\\sigma)=\\operatorname{Tr}\\big[(\\sigma^\\Gamma)_-\\big]\n+2\\operatorname{Tr}\\big[\\big(((\\sigma^\\Gamma)_-)^\\Gamma\\big)_-\\big].",
+      "id": "binegativity",
+      "lean_fragment": "((girardGourPartialTransposeB σ)⁻).trace.re +\n    2 * ((girardGourPartialTransposeB ((girardGourPartialTransposeB σ)⁻))⁻).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each node applies a complete local instrument with finitely many Kraus operators, and the choice of subsequent operations may depend on the classical history. Local intermediate systems may have arbitrary finite dimensions.",
+      "id": "local_protocol",
+      "lean_fragment": "(complete : (∑ i, (A i)ᴴ * A i) = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sum the unnormalized terminal states that have label",
+      "id": "outcome_aggregation",
+      "lean_fragment": "GirardGourFiniteLOCC n σ (fun k => if k = label then σ else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A zero-probability outcome contributes zero and requires no conditional state.",
+      "id": "weights",
+      "lean_fragment": "if 0 < p then p * girardGourBinegativity (((p⁻¹ : ℝ) : ℂ) • τ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k:\\,p_k>0} p_k N_2(\\sigma_k)\\le N_2(\\sigma)?",
+      "id": "average_inequality",
+      "lean_fragment": "(∑ k, girardGourWeightedBinegativity (outputs k)) ≤ girardGourBinegativity σ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cfa28d099d062a57b60ad2848dc5dfa7d786c2ca",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the two negative parts in Eq. (1), evaluates complete local Kraus trees, groups leaves by reported outcome, and expresses the expectation of the normalized two-qubit outputs.",
+      "credit": "Mark W. Girard and Gilad Gour proposed the question in arXiv:1701.02724v3 (2017). The fixed TrureTuring result at 319003fd4fb142c40fd66dcc33ac1295944461b1 disproves deterministic one-way LOCC monotonicity. Its one-label specialization disproves the average inequality.",
+      "motivation": "Girard and Gour ask in the conclusion whether binegativity is non-increasing on average under LOCC. The frozen proposition asks this for finite rounds and finite outcome sets on two qubits.",
+      "statement": "For a two-qubit density matrix $\\sigma$, let $\\Gamma$ denote partial transpose on Bob's qubit. For Hermitian $X$, let $X_-$ be the positive semidefinite negative part, with $X=X_+-X_-$. The binegativity in Eq. (1) is\n$$\nN_2(\\sigma)=\\operatorname{Tr}\\big[(\\sigma^\\Gamma)_-\\big]\n+2\\operatorname{Tr}\\big[\\big(((\\sigma^\\Gamma)_-)^\\Gamma\\big)_-\\big].\n$$\n\nApply a finite-round protocol of local operations and classical communication (LOCC) to $\\sigma$. Let $k$ range over its finite set of reported classical outcomes. Sum the unnormalized terminal states that have label $k$ to obtain $\\tau_k$, and put $p_k=\\operatorname{Tr}(\\tau_k)$. When $p_k>0$, the conditional two-qubit state is $\\sigma_k=\\tau_k/p_k$. Does every such protocol and input satisfy\n$$\n\\sum_{k:\\,p_k>0} p_k N_2(\\sigma_k)\\le N_2(\\sigma)?\n$$",
+      "title": "Is two-qubit binegativity a full entanglement monotone under finite-round LOCC?"
+    },
+    "zh": {
+      "contribution": "Lean 目标定义式 (1) 中的两次负部，通过完备局域 Kraus 树计算各分支，按公布标签合并，并对归一化的双量子比特输出取概率加权平均。",
+      "credit": "Mark W. Girard 与 Gilad Gour 在 arXiv:1701.02724v3（2017 年）提出问题。TrureTuring 在固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 给出确定性单向 LOCC 反例。只公布一个标签即得平均不等式的反例。",
+      "motivation": "Girard 与 Gour 在结语中询问双负性在 LOCC 下是否平均不增加。冻结命题考察双量子比特、有限轮次和有限结果的情形。",
+      "statement": "对双量子比特密度矩阵 $\\sigma$，记 $\\Gamma$ 为对 Bob 的量子比特取部分转置。对厄米矩阵 $X$，记 $X_-$ 为半正定的负部，使得 $X=X_+-X_-$。式 (1) 定义的双负性为\n$$\nN_2(\\sigma)=\\operatorname{Tr}\\big[(\\sigma^\\Gamma)_-\\big]\n+2\\operatorname{Tr}\\big[\\big(((\\sigma^\\Gamma)_-)^\\Gamma\\big)_-\\big].\n$$\n\n对 $\\sigma$ 施加有限轮局域操作与经典通信（LOCC）协议。令 $k$ 遍历协议公布的有限个经典结果。将所有带标签 $k$ 的未归一化终态相加得到 $\\tau_k$，并令 $p_k=\\operatorname{Tr}(\\tau_k)$。当 $p_k>0$ 时，条件双量子比特态为 $\\sigma_k=\\tau_k/p_k$。任意这样的协议与输入是否都满足\n$$\n\\sum_{k:\\,p_k>0} p_k N_2(\\sigma_k)\\le N_2(\\sigma)?\n$$",
+      "title": "双量子比特的双负性在有限轮 LOCC 下是否为完全纠缠单调量？"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-100510-247B-GirardGourBinegativityAverageLOCC",
+  "review_scope": {
+    "boundary_cases": "Zero-weight outputs contribute zero. A lone reported outcome has trace one. An empty reported label set cannot occur on a trace-one input by trace conservation.",
+    "correspondence": {
+      "conclusion": "For every such protocol and input, the expected binegativity over reported outcomes is at most the input binegativity.",
+      "correspondence": "The tree adds unnormalized leaves sharing a reported label. The real trace of each sum gives its weight. The positive-weight branch divides by that weight before computing binegativity and the zero-weight term contributes zero.",
+      "definitions": "The matrix index is the product of two qubit bases. Partial transpose exchanges Bob’s row and column indices. Both negative parts are the positive semidefinite parts of the negatives, so the real traces are the traces in Eq. (1).",
+      "hypotheses": "The root is a positive semidefinite trace-one two-qubit state. Complete local Kraus families with finite branching may depend on prior results and change the actor’s intermediate dimension. Each terminal output has two qubits.",
+      "reviewer": "site-review-mWDhIL6MU8bzTlTeCHcPk0tn1ffjLHIQrNamDgfavgU",
+      "scope": "The frozen proposition explicitly covers finite-round and finite-outcome protocols. The cited deterministic counterexample is a valid finite one-way LOCC tree with one reported label, so its strict increase also answers the paper’s universal average question. The conclusion separately asks about larger systems.",
+      "source_statement": "Girard and Gour, arXiv:1701.02724v3, p. 4 Conclusion, https://arxiv.org/html/1701.02724v3#p17.1, ask whether binegativity is “non-increasing on average for LOCC”. The scalar is defined on p. 1 in Eq. (1), https://arxiv.org/html/1701.02724v3#S0.E1."
+    },
+    "dependencies": "Target.lean uses Mathlib. Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 match the frozen environment. The fixed upstream declaration is https://github.com/the-omega-institute/trureturing/blob/319003fd4fb142c40fd66dcc33ac1295944461b1/D5/S3/Quantum/Entanglement/TwoQubitBinegativityMonotonicityRefutation.lean#L63.",
+    "domains": "All positive semidefinite trace-one complex matrices on two qubits and all finite local Kraus trees of the specified input/output dimensions. Local intermediate dimensions are arbitrary finite natural numbers.",
+    "nonvacuity": "A single leaf gives the identity protocol on any input. The fixed counterexample has a positive semidefinite trace-one input and complete local instruments.",
+    "preparer": "site-publication-cfa28d099d062a57b60ad2848dc5dfa7d786c2ca",
+    "reviewer": "site-review-mWDhIL6MU8bzTlTeCHcPk0tn1ffjLHIQrNamDgfavgU",
+    "source_sha256": "0f7ea217913d3c9e55eb64fe67f5d6037a76c62c837d5531ad4fbb172bf75b3f",
+    "target_digest": "6dde12bcafd21cc9bb93e20d86d2224efda373db7551f1a3d3f69d0e295a49e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mark W. Girard",
+      "Gilad Gour"
+    ],
+    "locator": "Conclusion, p. 4, paragraph #p17.1, “whether it is a full entanglement monotone (i.e., if it is non-increasing on average for LOCC)”.",
+    "path": "README.md",
+    "prior_credit": "Girard and Gour pose the average LOCC question in the conclusion of arXiv:1701.02724v3. Plenio’s earlier average monotonicity result concerns logarithmic negativity. TrureTuring’s TwoQubitBinegativityMonotonicityRefutation.result at 319003fd4fb142c40fd66dcc33ac1295944461b1 refutes deterministic finite one-way LOCC monotonicity. Its counterexample gives a single reported outcome of probability one and refutes the average inequality.",
+    "revision": "cfa28d099d062a57b60ad2848dc5dfa7d786c2ca",
+    "sha256": "0f7ea217913d3c9e55eb64fe67f5d6037a76c62c837d5531ad4fbb172bf75b3f"
+  },
+  "source_digest": "0f7ea217913d3c9e55eb64fe67f5d6037a76c62c837d5531ad4fbb172bf75b3f",
+  "sources": {
+    "README.md": {
+      "sha256": "0f7ea217913d3c9e55eb64fe67f5d6037a76c62c837d5531ad4fbb172bf75b3f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped MatrixOrder ComplexOrder Kronecker\n\nabbrev GirardGourBipartiteMatrix (a b : ℕ) :=\n  Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ\n\nabbrev GirardGourTwoQubitMatrix := GirardGourBipartiteMatrix 2 2\n\ndef girardGourPartialTransposeB (σ : GirardGourTwoQubitMatrix) :\n    GirardGourTwoQubitMatrix :=\n  fun (i, j) (k, l) => σ (i, l) (k, j)\n\n/-- Equation (1) of Girard–Gour, with negative parts taken as positive matrices. -/\nnoncomputable def girardGourBinegativity (σ : GirardGourTwoQubitMatrix) : ℝ :=\n  ((girardGourPartialTransposeB σ)⁻).trace.re +\n    2 * ((girardGourPartialTransposeB ((girardGourPartialTransposeB σ)⁻))⁻).trace.re\n\n/-- Evaluate a finite LOCC tree on an unnormalized input. A local step may change\nits actor's dimension. At a leaf both systems are qubits, and leaves with the\nsame reported classical label contribute to the same output matrix. -/\ninductive GirardGourFiniteLOCC (n : ℕ) :\n    {a b : ℕ} → GirardGourBipartiteMatrix a b →\n      (Fin n → GirardGourTwoQubitMatrix) → Prop\n  | output (label : Fin n) (σ : GirardGourTwoQubitMatrix) :\n      GirardGourFiniteLOCC n σ (fun k => if k = label then σ else 0)\n  | alice {a b m : ℕ} {dim : Fin m → ℕ}\n      (A : (i : Fin m) → Matrix (Fin (dim i)) (Fin a) ℂ)\n      (complete : (∑ i, (A i)ᴴ * A i) = 1)\n      {σ : GirardGourBipartiteMatrix a b}\n      {outputs : Fin m → Fin n → GirardGourTwoQubitMatrix}\n      (next : ∀ i, GirardGourFiniteLOCC n\n        ((A i ⊗ₖ (1 : Matrix (Fin b) (Fin b) ℂ)) * σ *\n          (A i ⊗ₖ (1 : Matrix (Fin b) (Fin b) ℂ))ᴴ) (outputs i)) :\n      GirardGourFiniteLOCC n σ (fun k => ∑ i, outputs i k)\n  | bob {a b m : ℕ} {dim : Fin m → ℕ}\n      (B : (i : Fin m) → Matrix (Fin (dim i)) (Fin b) ℂ)\n      (complete : (∑ i, (B i)ᴴ * B i) = 1)\n      {σ : GirardGourBipartiteMatrix a b}\n      {outputs : Fin m → Fin n → GirardGourTwoQubitMatrix}\n      (next : ∀ i, GirardGourFiniteLOCC n\n        (((1 : Matrix (Fin a) (Fin a) ℂ) ⊗ₖ B i) * σ *\n          ((1 : Matrix (Fin a) (Fin a) ℂ) ⊗ₖ B i)ᴴ) (outputs i)) :\n      GirardGourFiniteLOCC n σ (fun k => ∑ i, outputs i k)\n\n/-- The probability-weighted binegativity of one reported output. -/\nnoncomputable def girardGourWeightedBinegativity\n    (τ : GirardGourTwoQubitMatrix) : ℝ :=\n  let p := τ.trace.re\n  if 0 < p then p * girardGourBinegativity (((p⁻¹ : ℝ) : ℂ) • τ) else 0\n\n/-- The average monotonicity question for finite-round LOCC on two qubits. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (σ : GirardGourTwoQubitMatrix), (σ.PosSemidef ∧ σ.trace = 1) →\n    ∀ (n : ℕ) (outputs : Fin n → GirardGourTwoQubitMatrix),\n      GirardGourFiniteLOCC n σ outputs →\n        (∑ k, girardGourWeightedBinegativity (outputs k)) ≤ girardGourBinegativity σ\n",
+    "state": "preparing",
+    "target_digest": "6dde12bcafd21cc9bb93e20d86d2224efda373db7551f1a3d3f69d0e295a49e0"
+  },
+  "target_id": "proposition"
+}
